@@ -4,7 +4,10 @@ print("arguments", sys.argv)
 
 month = int(sys.argv[1])
 
-df = pd.DataFrame({"A": [1, 2], "B": [3, 4]})
+df = pd.DataFrame({"day": [1, 2], "number_passangers": [3, 4]})
+df['month'] = month
 print(df.head())
 
-print(f'hello pipeline, month= {month}')
+df.to_parquet(f"output_{month}.parquet")
+
+print(f'hello pipeline, month=u {month}')
